@@ -1,0 +1,307 @@
+/* ── Reset & base ─────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #0f0f13;
+  color: #e8e0d0;
+  font-family: -apple-system, 'Segoe UI', system-ui, sans-serif;
+  min-height: 100vh;
+  min-height: -webkit-fill-available;
+  display: flex;
+  justify-content: center;
+  /* respect iPhone notch / home-bar */
+  padding: max(1.5rem, env(safe-area-inset-top)) 1rem max(3rem, env(safe-area-inset-bottom));
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  user-select: none;
+  -webkit-user-select: none;
+  overscroll-behavior: none;
+}
+
+.app {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.4rem;
+}
+
+.title {
+  font-size: 1.4rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #c8a96e;
+  font-weight: 600;
+}
+
+/* ── Watch shell ──────────────────────────────────────── */
+.watch-container { position: relative; }
+
+.watch-body {
+  position: relative;
+  width: 280px;
+  height: 310px;
+  background: linear-gradient(145deg, #2a2a35, #1a1a22);
+  border-radius: 44% / 48%;
+  box-shadow:
+    0 0 0 6px #3a3a48,
+    0 0 0 10px #28282e,
+    0 0 0 14px #4a4a5a,
+    0 12px 40px rgba(0,0,0,.8),
+    inset 0 1px 0 rgba(255,255,255,.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.crown {
+  position: absolute;
+  right: -16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 30px;
+  background: linear-gradient(90deg, #4a4a5a, #6a6a7a, #4a4a5a);
+  border-radius: 4px;
+  box-shadow: 2px 0 6px rgba(0,0,0,.5);
+}
+
+.pusher {
+  position: absolute;
+  right: -13px;
+  width: 11px;
+  height: 16px;
+  background: linear-gradient(90deg, #3a3a48, #5a5a68);
+  border-radius: 3px;
+  box-shadow: 2px 0 4px rgba(0,0,0,.5);
+}
+.pusher-top  { top: 28%; }
+.pusher-bottom { top: 58%; }
+
+/* ── Watch face ───────────────────────────────────────── */
+.watch-face {
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 40% 35%, #1e1e2a 0%, #0d0d14 70%);
+  border: 3px solid #3a3a4a;
+  box-shadow:
+    inset 0 2px 8px rgba(0,0,0,.8),
+    inset 0 -1px 2px rgba(255,255,255,.04);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+
+/* ── SVG dials ────────────────────────────────────────── */
+.dial-svg {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+}
+
+.sub-dial-bg {
+  fill: #16161e;
+  stroke: #3a3a4a;
+  stroke-width: 1.5;
+}
+
+.sub-label {
+  font-size: 7px;
+  fill: #7a7a9a;
+  text-anchor: middle;
+  font-family: 'Segoe UI', sans-serif;
+  letter-spacing: .08em;
+}
+
+.sub-hand {
+  stroke: #c8a96e;
+  stroke-linecap: round;
+  transform-origin: inherit;
+}
+
+.sub-hand-reps {
+  stroke: #6ec8a9;
+  stroke-linecap: round;
+}
+
+.sec-hand {
+  stroke: #e84040;
+  stroke-linecap: round;
+}
+
+.center-dot { fill: #4a4a5a; }
+.center-dot-inner { fill: #e84040; }
+.sub-center { fill: #c8a96e; }
+
+/* ── Digital display ──────────────────────────────────── */
+.digital-display {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 14px;
+  background: rgba(0,0,0,.55);
+  border: 1px solid #3a3a4a;
+  border-radius: 4px;
+  padding: 3px 10px;
+}
+
+#display-time {
+  font-family: 'Courier New', monospace;
+  font-size: 1.05rem;
+  color: #c8a96e;
+  letter-spacing: .08em;
+}
+
+/* ── Buttons ──────────────────────────────────────────── */
+.controls {
+  display: flex;
+  gap: .8rem;
+}
+
+.btn {
+  padding: .55rem 1.3rem;
+  border: none;
+  border-radius: 8px;
+  font-size: .9rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  cursor: pointer;
+  transition: all .15s;
+  touch-action: manipulation;   /* prevents double-tap zoom on iOS */
+  -webkit-appearance: none;
+  min-height: 44px;             /* Apple HIG minimum tap target */
+}
+.btn:disabled { opacity: .35; cursor: not-allowed; }
+
+.btn-primary  { background: #4a7c59; color: #fff; }
+.btn-primary:hover:not(:disabled)  { background: #5a9c6a; }
+.btn-primary.running { background: #7a4a4a; }
+.btn-primary.running:hover:not(:disabled) { background: #9a5a5a; }
+
+.btn-secondary { background: #3a4a6a; color: #c8d8f0; }
+.btn-secondary:hover:not(:disabled) { background: #4a5a8a; }
+
+.btn-danger { background: #5a3a3a; color: #f0c8c8; }
+.btn-danger:hover:not(:disabled) { background: #7a4a4a; }
+
+.btn-add {
+  background: #3a3a4a;
+  color: #c8a96e;
+  border: 1px solid #c8a96e44;
+  padding: .4rem .9rem;
+  font-size: .82rem;
+}
+.btn-add:hover { background: #4a4a5a; }
+
+/* ── Exercise panel ───────────────────────────────────── */
+.exercise-panel { width: 100%; }
+
+.exercise-header {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  flex-wrap: wrap;
+}
+
+.exercise-header label {
+  color: #9a9ab8;
+  font-size: .85rem;
+  white-space: nowrap;
+}
+
+#exercise-select, .custom-input {
+  background: #1a1a28;
+  border: 1px solid #3a3a4a;
+  color: #e8e0d0;
+  padding: .4rem .7rem;
+  border-radius: 6px;
+  font-size: .85rem;
+  flex: 1;
+  min-width: 120px;
+}
+
+.custom-input { min-width: 140px; }
+.hidden { display: none !important; }
+
+/* ── Log table ────────────────────────────────────────── */
+.log-container {
+  width: 100%;
+  background: #14141e;
+  border: 1px solid #2a2a3a;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.log-header {
+  display: grid;
+  grid-template-columns: 2fr .6fr .7fr 1fr 1fr;
+  padding: .5rem .8rem;
+  background: #1e1e2e;
+  font-size: .72rem;
+  color: #6a6a8a;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  border-bottom: 1px solid #2a2a3a;
+}
+
+.log-list {
+  max-height: 280px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch; /* smooth momentum scroll on iOS */
+}
+
+.log-row {
+  display: grid;
+  grid-template-columns: 2fr .6fr .7fr 1fr 1fr;
+  padding: .45rem .8rem;
+  font-size: .82rem;
+  border-bottom: 1px solid #1e1e2e;
+  transition: background .1s;
+}
+.log-row:hover { background: #1a1a28; }
+.log-row.latest { background: #1e2a1e; }
+
+.log-row .exercise-name { color: #c8a96e; font-weight: 500; }
+.log-row .reps-val { color: #6ec8a9; font-weight: 600; }
+.log-row .split-val { color: #9ab8d8; }
+
+/* ── Responsive: small phones (SE, 375 px) ───────────────── */
+@media (max-width: 390px) {
+  .watch-body  { width: 240px; height: 268px; }
+  .watch-face  { width: 204px; height: 204px; }
+  .controls    { gap: .5rem; }
+  .btn         { padding: .5rem .9rem; font-size: .82rem; }
+}
+
+/* ── Summary ──────────────────────────────────────────── */
+.summary {
+  width: 100%;
+  background: #14141e;
+  border: 1px solid #2a2a3a;
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+.summary h3 {
+  font-size: .9rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #c8a96e;
+  margin-bottom: .8rem;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  padding: .35rem 0;
+  border-bottom: 1px solid #1e1e2e;
+  font-size: .85rem;
+}
+
+.summary-row:last-child { border-bottom: none; }
+.summary-exercise { color: #9ab8d8; }
+.summary-stats { color: #6ec8a9; font-weight: 600; }

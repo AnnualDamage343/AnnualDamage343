@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <!-- iOS PWA / home-screen support -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Lap Timer" />
+  <meta name="theme-color" content="#0f0f13" />
+  <title>Exercise Lap Timer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <h1 class="title">Exercise Lap Timer</h1>
+
+    <!-- Chronograph Watch -->
+    <div class="watch-container">
+      <div class="watch-body">
+        <!-- Crown / pushers -->
+        <div class="pusher pusher-top"></div>
+        <div class="crown"></div>
+        <div class="pusher pusher-bottom"></div>
+
+        <div class="watch-face">
+          <!-- Minute track -->
+          <svg class="dial-svg" viewBox="0 0 260 260">
+            <!-- Outer bezel ticks -->
+            <g id="bezel-ticks"></g>
+            <!-- Sub-dial: 30-minute counter (top) -->
+            <circle cx="130" cy="72" r="34" class="sub-dial-bg" />
+            <text x="130" y="50" class="sub-label">MIN</text>
+            <line id="min-hand" x1="130" y1="72" x2="130" y2="44" class="sub-hand" stroke-width="2" />
+            <circle cx="130" cy="72" r="3" class="sub-center" />
+
+            <!-- Sub-dial: 12-hour counter (left) -->
+            <circle cx="80" cy="130" r="28" class="sub-dial-bg" />
+            <text x="80" y="112" class="sub-label">HR</text>
+            <line id="hr-hand" x1="80" y1="130" x2="80" y2="107" class="sub-hand" stroke-width="2" />
+            <circle cx="80" cy="130" r="3" class="sub-center" />
+
+            <!-- Sub-dial: Rep counter (right) -->
+            <circle cx="180" cy="130" r="28" class="sub-dial-bg" />
+            <text x="180" y="112" class="sub-label">REPS</text>
+            <line id="rep-hand" x1="180" y1="130" x2="180" y2="107" class="sub-hand-reps" stroke-width="2" />
+            <circle cx="180" cy="130" r="3" class="sub-center" />
+
+            <!-- Main second hand -->
+            <line id="sec-hand" x1="130" y1="148" x2="130" y2="60" class="sec-hand" stroke-width="2" />
+            <circle cx="130" cy="130" r="5" class="center-dot" />
+            <circle cx="130" cy="130" r="2" class="center-dot-inner" />
+          </svg>
+
+          <!-- Digital readout -->
+          <div class="digital-display">
+            <span id="display-time">00:00.00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+      <button id="btn-start" class="btn btn-primary">Start</button>
+      <button id="btn-lap" class="btn btn-secondary" disabled>Lap / Rep</button>
+      <button id="btn-reset" class="btn btn-danger" disabled>Reset</button>
+    </div>
+
+    <!-- Exercise Selector -->
+    <div class="exercise-panel">
+      <div class="exercise-header">
+        <label for="exercise-select">Exercise:</label>
+        <select id="exercise-select">
+          <option value="Push-ups">Push-ups</option>
+          <option value="Squats">Squats</option>
+          <option value="Pull-ups">Pull-ups</option>
+          <option value="Burpees">Burpees</option>
+          <option value="Sit-ups">Sit-ups</option>
+          <option value="Lunges">Lunges</option>
+          <option value="Jumping Jacks">Jumping Jacks</option>
+          <option value="Custom">Custom...</option>
+        </select>
+        <input id="custom-exercise" class="custom-input hidden" placeholder="Exercise name" />
+        <button id="btn-new-exercise" class="btn btn-add">+ New Set</button>
+      </div>
+    </div>
+
+    <!-- Lap / Rep Log -->
+    <div class="log-container">
+      <div class="log-header">
+        <span>Exercise</span>
+        <span>Set</span>
+        <span>Reps</span>
+        <span>Split</span>
+        <span>Total</span>
+      </div>
+      <div id="log-list" class="log-list"></div>
+    </div>
+
+    <!-- Summary -->
+    <div class="summary" id="summary" style="display:none">
+      <h3>Session Summary</h3>
+      <div id="summary-content"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
